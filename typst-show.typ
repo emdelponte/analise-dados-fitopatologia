@@ -58,7 +58,8 @@ $endif$
 
 // ---------- Capa: cover.png em página inteira ----------
 #page(paper: "a4", margin: 0pt, header: none, footer: none, numbering: none)[
-  #image("cover.png", width: 100%, height: 100%, fit: "cover")
+  // cover-a4.png: cover.png alargada nas laterais para a proporção A4, sem cortar o nome no rodapé
+  #image("cover-a4.png", width: 100%, height: 100%, fit: "cover")
 ]
 
 // ---------- Verso da capa: créditos, ficha catalográfica e como citar ----------
@@ -87,15 +88,11 @@ $endif$
 
   #v(1fr)
 
-  // ficha catalográfica (tamanho padrão de 12,5 × 7,5 cm), a ser preenchida
-  // com o texto elaborado pela Biblioteca Central da UFV
+  // ficha catalográfica elaborada pela Biblioteca Central da UFV
+  // (imagem gerada a partir do PDF enviado pela biblioteca; já inclui
+  // o cabeçalho, o quadro e o nome do bibliotecário responsável)
   #align(center)[
-    #text(size: 7.5pt, fill: cinza)[Ficha catalográfica elaborada pela Biblioteca Central da Universidade Federal de Viçosa]
-    #v(-0.3em)
-    #block(width: 12.5cm, height: 7.5cm, stroke: 0.6pt + cinza, inset: 10pt)[
-      #set text(font: fonte-codigo, size: 7.5pt)
-      #align(center + horizon, text(fill: cinza)[\[ficha catalográfica a ser inserida\]])
-    ]
+    #image("ficha-catalografica.png", width: 12.5cm)
   ]
 
   #v(1.2em)

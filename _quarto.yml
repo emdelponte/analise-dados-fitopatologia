@@ -11,7 +11,7 @@ livro:
   ano: "2026"
   local: "Viçosa, MG"
   editora: "Edição do autor"
-  isbn: "a definir"
+  isbn: "978-65-02-48740-2"
   doi: "10.5281/zenodo.23889987"
   url: "https://emdelponte.github.io/analise-dados-fitopatologia/"
 

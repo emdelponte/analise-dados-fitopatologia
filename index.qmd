@@ -22,7 +22,7 @@ DEL PONTE, E. M. **Análise e Visualização de Dados em Fitopatologia**. {{< me
   address   = {Viçosa, MG},
   publisher = {Edição do autor},
   year      = {2026},
-  isbn      = {a definir},
+  isbn      = {978-65-02-48740-2},
   doi       = {10.5281/zenodo.23889987},
   url       = {https://emdelponte.github.io/analise-dados-fitopatologia/}
 }

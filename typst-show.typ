@@ -62,15 +62,42 @@ $endif$
   #image("cover-a4.png", width: 100%, height: 100%, fit: "cover")
 ]
 
-// ---------- Verso da capa: créditos, ficha catalográfica e como citar ----------
+// ---------- Folha de rosto ----------
+// Uma página em branco depois da capa faz a folha de rosto cair numa página
+// ímpar (frente) e a ficha catalográfica no verso dela, como no livro impresso.
+#page(paper: "a4", header: none, footer: none, numbering: none)[]
+
+#page(paper: "a4", margin: (x: 2.5cm, top: 4cm, bottom: 3cm),
+      header: none, footer: none, numbering: none)[
+  #set text(font: fonte-texto, fill: tinta, lang: "pt")
+  #set par(justify: false)
+  #align(center)[
+    #text(size: 14pt, weight: 600, fill: verde-escuro)[$for(by-author)$$it.name.literal$$sep$, $endfor$]
+  ]
+  #v(1fr)
+  #align(center)[
+    #text(size: 28pt, weight: 800, fill: verde-escuro, tracking: -0.02em,
+          par(leading: 0.4em)[$title$])
+    #v(0.6em)
+    #line(length: 3.2cm, stroke: 2.5pt + verde-claro)
+    #v(0.6em)
+    #text(size: 14pt, fill: verde)[$livro.subtitulo$]
+  ]
+  #v(1.3fr)
+  #align(center)[
+    #text(size: 11pt, fill: cinza)[#"$livro.edicao$" \ $livro.local$ \ $livro.ano$]
+  ]
+]
+
+// ---------- Verso da folha de rosto: créditos, ficha catalográfica e como citar ----------
 // Os dados vêm do campo "livro" do _quarto.yml.
 #page(paper: "a4", margin: (x: 2.5cm, top: 2.6cm, bottom: 2.4cm),
       header: none, footer: none, numbering: none)[
-  #set text(font: fonte-texto, size: 8.3pt, fill: tinta, lang: "pt")
+  #set text(font: fonte-texto, size: 9pt, fill: tinta, lang: "pt")
   #set par(leading: 0.65em, spacing: 0.9em, justify: false)
   #show link: set text(fill: verde-link)
 
-  #text(size: 10pt, weight: 700, fill: verde-escuro)[$title$]
+  #text(size: 10.8pt, weight: 700, fill: verde-escuro)[$title$]
 
   © $livro.ano$ $for(by-author)$$it.name.literal$$sep$, $endfor$
 
@@ -115,7 +142,7 @@ $endif$
     let rotulo = if cap.numbering != none {
       [#counter(heading).at(cap.location()).first()#h(0.6em)#cap.body]
     } else { cap.body }
-    set text(size: 8pt, fill: cinza)
+    set text(size: 8.6pt, fill: cinza)
     if calc.even(pagina) {
       [#counter(page).display() #h(1fr) #rotulo]
     } else {
@@ -128,13 +155,13 @@ $endif$
     // número da página no rodapé apenas nas aberturas de capítulo
     let pagina = here().page()
     if query(heading.where(level: 1)).any(h => h.location().page() == pagina) {
-      align(center, text(size: 8pt, fill: cinza, counter(page).display()))
+      align(center, text(size: 8.6pt, fill: cinza, counter(page).display()))
     }
   },
 )
 
 // ---------- Texto ----------
-#set text(font: fonte-texto, size: 9.8pt, fill: tinta, lang: "pt", region: "BR")
+#set text(font: fonte-texto, size: 10.8pt, fill: tinta, lang: "pt", region: "BR")
 #set par(justify: false, leading: 0.78em, spacing: 1.15em)
 #show link: set text(fill: verde-link)
 #show ref: set text(fill: verde-link)
@@ -143,7 +170,7 @@ $endif$
 #show strong: set text(weight: 600)
 
 // ---------- Código ----------
-#show raw: set text(font: fonte-codigo, size: 8.2pt)
+#show raw: set text(font: fonte-codigo, size: 9pt)
 #let caixa-codigo = (fill: fundo-codigo, stroke: 0.6pt + linha, radius: 6pt,
                      inset: (x: 10pt, y: 9pt), width: 100%, above: 1em, below: 1em)
 
@@ -184,11 +211,11 @@ $endif$
   v(2cm)
   block(width: 100%, below: 1.5cm)[
     #if it.numbering != none {
-      text(size: 10.5pt, weight: 600, fill: verde, tracking: 0.1em,
+      text(size: 11.3pt, weight: 600, fill: verde, tracking: 0.1em,
            upper[Capítulo #counter(heading).display("1")])
       v(0.5em)
     }
-    #text(size: 23pt, weight: 800, fill: verde-escuro, tracking: -0.02em,
+    #text(size: 25pt, weight: 800, fill: verde-escuro, tracking: -0.02em,
           par(leading: 0.45em, it.body))
     #v(0.8em)
     #line(length: 3.2cm, stroke: 2.5pt + verde-claro)
@@ -197,7 +224,7 @@ $endif$
 
 // seções: barra lateral verde-clara, como no HTML
 #show heading.where(level: 2): it => {
-  set text(size: 13.5pt, tracking: -0.015em)
+  set text(size: 14.6pt, tracking: -0.015em)
   block(above: 2em, below: 1em, sticky: true,
     stroke: (left: 3.5pt + verde-claro), inset: (left: 9pt, y: 2pt))[
     #if it.numbering != none {
@@ -209,7 +236,7 @@ $endif$
 }
 
 #show heading.where(level: 3): it => {
-  set text(size: 11.3pt, fill: verde)
+  set text(size: 12.3pt, fill: verde)
   block(above: 1.7em, below: 0.8em, sticky: true)[
     #if it.numbering != none {
       counter(heading).display(it.numbering)
@@ -220,7 +247,7 @@ $endif$
 }
 
 #show heading.where(level: 4): it => {
-  set text(size: 10.3pt, fill: cinza, weight: 600)
+  set text(size: 11.2pt, fill: cinza, weight: 600)
   block(above: 1.4em, below: 0.7em, sticky: true, it.body)
 }
 
@@ -230,7 +257,7 @@ $endif$
 #set figure(numbering: n => numbering("1.1", counter(heading).get().first(), n))
 #set figure.caption(separator: [. ])
 #show figure.caption: it => {
-  set text(size: 8.6pt, fill: cinza)
+  set text(size: 9.5pt, fill: cinza)
   set par(leading: 0.6em)
   [#text(weight: 600)[#it.supplement #context it.counter.display(it.numbering)#it.separator]#it.body]
 }
@@ -242,12 +269,12 @@ $endif$
 )
 #set table.hline(stroke: 0.7pt + verde)
 #show table.cell.where(y: 0): set text(weight: 600, fill: verde-escuro)
-#show table: set text(size: 8.8pt)
+#show table: set text(size: 9.6pt)
 
 // ---------- Citações ----------
 #show quote.where(block: true): it => block(
   stroke: (left: 3pt + verde-claro), inset: (left: 12pt, y: 4pt),
-  text(fill: rgb("#3d4836"), size: 10.3pt, it.body))
+  text(fill: rgb("#3d4836"), size: 11.2pt, it.body))
 
 // ---------- Sumário ----------
 #counter(page).update(1)
@@ -255,9 +282,9 @@ $if(toc)$
 #[
   #show outline.entry.where(level: 1): it => {
     v(1em, weak: true)
-    text(weight: 700, fill: verde-escuro, size: 10.5pt, it)
+    text(weight: 700, fill: verde-escuro, size: 11.5pt, it)
   }
-  #show outline.entry.where(level: 2): set text(size: 9.2pt)
+  #show outline.entry.where(level: 2): set text(size: 10pt)
   #set outline.entry(fill: repeat(text(fill: verde-claro)[.], gap: 0.3em))
   #outline(
     title: [$if(toc-title)$$toc-title$$else$Sumário$endif$],
@@ -271,4 +298,4 @@ $endif$
 // a lista entra logo abaixo do título do capítulo "Referências"
 #set bibliography(title: none)
 #show bibliography: set par(hanging-indent: 1.2em, spacing: 0.9em)
-#show bibliography: set text(size: 9pt)
+#show bibliography: set text(size: 9.8pt)

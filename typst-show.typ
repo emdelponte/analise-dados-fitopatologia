@@ -251,6 +251,10 @@ $endif$
 
 // ---------- Figuras e tabelas ----------
 #show figure: set block(above: 1.6em, below: 1.8em)
+// figuras flutuantes: se não couberem no espaço que resta na página, vão para
+// o topo da página seguinte e o texto continua preenchendo a página atual
+#show figure.where(kind: "quarto-float-fig"): set figure(placement: auto)
+#set place(clearance: 1.6em)
 // numeração por capítulo: Figura 1.1, Tabela 2.3...
 #set figure(numbering: n => numbering("1.1", counter(heading).get().first(), n))
 #set figure.caption(separator: [. ])

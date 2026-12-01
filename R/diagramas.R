@@ -125,6 +125,10 @@ convergencia <- function(componentes, resultado,
 # Em saídas que não são HTML (PDF via Typst), os diagramas htmlwidget não podem
 # ser exibidos; convertemos o Graphviz em PNG para incluí-lo como imagem.
 if (requireNamespace("knitr", quietly = TRUE)) {
+  # sem isto, quando o pacote webshot está instalado o knitr tira uma "foto de
+  # tela" do diagrama (imagem pequena, com muito espaço em branco) antes de
+  # chegar ao método abaixo; o livro não usa outros htmlwidgets
+  knitr::opts_chunk$set(screenshot.force = FALSE)
   registerS3method("knit_print", "grViz", function(x, ...) {
     if (knitr::is_html_output()) {
       return(NextMethod())

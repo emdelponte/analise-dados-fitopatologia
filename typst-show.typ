@@ -15,6 +15,8 @@
 #let fundo-codigo = rgb("#f6f8f2")
 
 #let fonte-texto  = ("Inter", "Segoe UI", "Noto Sans")
+// texto corrido do livro impresso: serifada; títulos, legendas, tabelas etc. ficam na Inter
+#let fonte-serifa = ("Source Serif 4", "Georgia")
 #let fonte-codigo = ("JetBrains Mono", "Consolas")
 
 // ---------- Callouts (substitui a função padrão do Quarto) ----------
@@ -29,6 +31,7 @@
   if icon_color == rgb("#EB9113") { fundo = rgb("#fdf7ea") }             // warning
   let cor-titulo = if cor == verde { verde-escuro } else { cor.darken(15%) }
   // mesma estrutura de blocos aninhados do Quarto (usada nas referências cruzadas)
+  set text(font: fonte-texto, size: 0.93em)
   block(
     breakable: true,
     fill: fundo,
@@ -63,10 +66,8 @@ $endif$
 ]
 
 // ---------- Folha de rosto ----------
-// Uma página em branco depois da capa faz a folha de rosto cair numa página
-// ímpar (frente) e a ficha catalográfica no verso dela, como no livro impresso.
-#page(paper: "a4", header: none, footer: none, numbering: none)[]
-
+// Na impressão, o miolo começa pela folha de rosto (frente) e a ficha
+// catalográfica fica no verso dela.
 #page(paper: "a4", margin: (x: 2.5cm, top: 4cm, bottom: 3cm),
       header: none, footer: none, numbering: none)[
   #set text(font: fonte-texto, fill: tinta, lang: "pt")
@@ -131,6 +132,11 @@ $endif$
 // ---------- Página ----------
 #set page(
   paper: "a4",
+  // No PDF a capa é a página 1, mas no livro impresso o miolo começa pela
+  // folha de rosto. Assim, as páginas da frente (direita) do miolo são as
+  // páginas pares do PDF: por isso a margem interna fica à direita nas
+  // páginas ímpares (binding: right) e os capítulos abrem em página par.
+  binding: right,
   margin: (inside: 2.7cm, outside: 2.3cm, top: 2.6cm, bottom: 2.4cm),
   header: context {
     let pagina = here().page()
@@ -142,26 +148,18 @@ $endif$
     let rotulo = if cap.numbering != none {
       [#counter(heading).at(cap.location()).first()#h(0.6em)#cap.body]
     } else { cap.body }
-    set text(size: 8.6pt, fill: cinza)
-    if calc.even(pagina) {
-      [#counter(page).display() #h(1fr) #rotulo]
-    } else {
-      [#rotulo #h(1fr) #counter(page).display()]
-    }
+    set text(font: fonte-texto, size: 8.6pt, fill: cinza)
+    // nome do capítulo no lado de fora: à esquerda no verso, à direita na frente
+    if calc.odd(pagina) { align(left, rotulo) } else { align(right, rotulo) }
     v(-0.3em)
     line(length: 100%, stroke: 0.5pt + linha)
   },
-  footer: context {
-    // número da página no rodapé apenas nas aberturas de capítulo
-    let pagina = here().page()
-    if query(heading.where(level: 1)).any(h => h.location().page() == pagina) {
-      align(center, text(size: 8.6pt, fill: cinza, counter(page).display()))
-    }
-  },
+  // número da página centralizado no rodapé, em todas as páginas do miolo
+  footer: align(center, text(font: fonte-texto, size: 9pt, fill: cinza, context counter(page).display())),
 )
 
 // ---------- Texto ----------
-#set text(font: fonte-texto, size: 10.8pt, fill: tinta, lang: "pt", region: "BR")
+#set text(font: fonte-serifa, size: 11.3pt, fill: tinta, lang: "pt", region: "BR")
 #set par(justify: false, leading: 0.78em, spacing: 1.15em)
 #show link: set text(fill: verde-link)
 #show ref: set text(fill: verde-link)
@@ -197,9 +195,9 @@ $endif$
 
 // ---------- Títulos ----------
 #set heading(numbering: "1.1.1")
-#show heading: set text(fill: verde-escuro, weight: 700)
+#show heading: set text(font: fonte-texto, fill: verde-escuro, weight: 700)
 
-// capítulos: página ímpar, rótulo "Capítulo N" em verde e título grande
+// capítulos: página da frente (par no PDF, ver acima), rótulo "Capítulo N" em verde e título grande
 #show heading.where(level: 1): it => {
   // reinicia a numeração de figuras, tabelas e equações a cada capítulo
   counter(figure.where(kind: "quarto-float-fig")).update(0)
@@ -207,7 +205,7 @@ $endif$
   counter(figure.where(kind: image)).update(0)
   counter(figure.where(kind: table)).update(0)
   counter(math.equation).update(0)
-  pagebreak(weak: true, to: "odd")
+  pagebreak(weak: true, to: "even")
   v(2cm)
   block(width: 100%, below: 1.5cm)[
     #if it.numbering != none {
@@ -257,6 +255,7 @@ $endif$
 #set figure(numbering: n => numbering("1.1", counter(heading).get().first(), n))
 #set figure.caption(separator: [. ])
 #show figure.caption: it => {
+  set text(font: fonte-texto)
   set text(size: 9.5pt, fill: cinza)
   set par(leading: 0.6em)
   [#text(weight: 600)[#it.supplement #context it.counter.display(it.numbering)#it.separator]#it.body]
@@ -269,7 +268,7 @@ $endif$
 )
 #set table.hline(stroke: 0.7pt + verde)
 #show table.cell.where(y: 0): set text(weight: 600, fill: verde-escuro)
-#show table: set text(size: 9.6pt)
+#show table: set text(font: fonte-texto, size: 9.6pt)
 
 // ---------- Citações ----------
 #show quote.where(block: true): it => block(
@@ -280,6 +279,7 @@ $endif$
 #counter(page).update(1)
 $if(toc)$
 #[
+  #set text(font: fonte-texto)
   #show outline.entry.where(level: 1): it => {
     v(1em, weak: true)
     text(weight: 700, fill: verde-escuro, size: 11.5pt, it)

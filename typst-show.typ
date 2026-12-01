@@ -179,7 +179,8 @@ $endif$
 #show strong: set text(weight: 600)
 
 // ---------- Código ----------
-#show raw: set text(font: fonte-codigo, size: 9pt)
+// sem ligaduras da JetBrains Mono: "<-" e "|>" saem como os caracteres digitados
+#show raw: set text(font: fonte-codigo, size: 9pt, ligatures: false, discretionary-ligatures: false, features: (calt: 0))
 #let caixa-codigo = (fill: fundo-codigo, stroke: 0.6pt + linha, radius: 6pt,
                      inset: (x: 10pt, y: 9pt), width: 100%, above: 1em, below: 1em)
 

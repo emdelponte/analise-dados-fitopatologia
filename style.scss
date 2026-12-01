@@ -241,6 +241,13 @@ img.quarto-cover-image {
 
 /* ---------- Código ---------- */
 
+/* sem ligaduras da JetBrains Mono: "<-" e "|>" aparecem como os caracteres
+   que o leitor digita, e não como um símbolo único */
+code, pre, kbd, samp, .sourceCode {
+  font-variant-ligatures: none;
+  font-feature-settings: "calt" 0, "liga" 0;
+}
+
 pre.sourceCode,
 div.sourceCode {
   border: 1px solid var(--linha);

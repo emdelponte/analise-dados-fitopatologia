@@ -1768,6 +1768,25 @@ McGrath, M. T. 2020. Efficacy of Conventional Fungicides for Downy Mildew in Fie
 </section>
 
 </main> <!-- /main -->
+<!-- Diagramas (DiagrammeR/grViz) no site: a caixa do diagrama tem altura fixa,
+     pensada para a tela do computador. Em telas estreitas (celular) o desenho
+     encolhe pela largura e sobrava espaço em branco acima e abaixo. Aqui a
+     altura passa a acompanhar o desenho, limitada à altura original. -->
+<style>
+  .grViz.html-widget { height: auto !important; }
+  .grViz.html-widget > svg {
+    display: block;
+    width: 100% !important;
+    height: auto !important;
+    max-height: var(--grviz-max, none);
+  }
+</style>
+<script>
+  document.querySelectorAll(".grViz.html-widget").forEach(function (el) {
+    var h = parseFloat(el.style.height);
+    if (h) el.style.setProperty("--grviz-max", h + "px");
+  });
+</script>
 <script id="quarto-html-after-body" type="application/javascript">
   window.document.addEventListener("DOMContentLoaded", function (event) {
     const icon = "";

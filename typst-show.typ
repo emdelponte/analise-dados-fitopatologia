@@ -32,6 +32,7 @@
   let cor-titulo = if cor == verde { verde-escuro } else { cor.darken(15%) }
   // mesma estrutura de blocos aninhados do Quarto (usada nas referências cruzadas)
   set text(font: fonte-texto, size: 0.93em)
+  set par(justify: false)
   block(
     breakable: true,
     fill: fundo,
@@ -86,7 +87,8 @@ $endif$
   ]
   #v(1.3fr)
   #align(center)[
-    #text(size: 11pt, fill: cinza)[#"$livro.edicao$" \ $livro.local$ \ $livro.ano$]
+    // a primeira edição não é indicada na folha de rosto
+    #text(size: 11pt, fill: cinza)[$livro.local$ \ $livro.ano$]
   ]
 ]
 
@@ -107,7 +109,7 @@ $endif$
   Os códigos em R apresentados no livro podem ser reutilizados livremente.
 
   #grid(columns: (auto, 1fr), column-gutter: 1em, row-gutter: 0.55em,
-    text(weight: 600)[Edição], [#"$livro.edicao$", $livro.local$: $livro.editora$, $livro.ano$],
+    text(weight: 600)[Publicação], [$livro.local$: $livro.editora$, $livro.ano$],
     text(weight: 600)[ISBN], [$livro.isbn$],
     text(weight: 600)[DOI], [$livro.doi$],
     text(weight: 600)[Versão online], [$livro.url$],
@@ -126,7 +128,7 @@ $endif$
   #v(1.2em)
   #text(weight: 700, fill: verde-escuro)[Como citar]
 
-  DEL PONTE, E. M. *$title$*. $livro.edicao$ $livro.local$: $livro.editora$, $livro.ano$. Disponível em: $livro.url$. DOI: $livro.doi$.
+  DEL PONTE, E. M. *$title$*. $livro.local$: $livro.editora$, $livro.ano$. Disponível em: $livro.url$. DOI: $livro.doi$.
 ]
 
 // ---------- Página ----------
@@ -160,7 +162,16 @@ $endif$
 
 // ---------- Texto ----------
 #set text(font: fonte-serifa, size: 11.3pt, fill: tinta, lang: "pt", region: "BR")
-#set par(justify: false, leading: 0.78em, spacing: 1.15em)
+// texto corrido justificado, com hifenização (pt-BR); código, legendas,
+// títulos, tabelas e callouts continuam alinhados à esquerda
+#set par(justify: true, leading: 0.78em, spacing: 1.15em)
+#set text(hyphenate: true)
+#show heading: set par(justify: false)
+#show table: set par(justify: false)
+#show table: set text(hyphenate: false)
+#show figure.caption: set text(hyphenate: false)
+#show outline: set par(justify: false)
+#show bibliography: set par(justify: false)
 #show link: set text(fill: verde-link)
 #show ref: set text(fill: verde-link)
 #set list(indent: 0.6em, body-indent: 0.5em, marker: ([•], [–]))
@@ -180,7 +191,7 @@ $endif$
   let linhas = []
   for ln in sourcelines { linhas = linhas + ln + EndLine() }
   em-bloco.update(true)
-  block(..caixa-codigo, par(leading: 0.62em, linhas))
+  block(..caixa-codigo, par(leading: 0.62em, justify: false, linhas))
   em-bloco.update(false)
 }
 
@@ -191,7 +202,7 @@ $endif$
   }
 }
 #show raw.where(block: true): set block(..caixa-codigo)
-#show raw.where(block: true): set par(leading: 0.62em)
+#show raw.where(block: true): set par(leading: 0.62em, justify: false)
 
 // ---------- Títulos ----------
 #set heading(numbering: "1.1.1")
@@ -261,7 +272,7 @@ $endif$
 #show figure.caption: it => {
   set text(font: fonte-texto)
   set text(size: 9.5pt, fill: cinza)
-  set par(leading: 0.6em)
+  set par(leading: 0.6em, justify: false)
   [#text(weight: 600)[#it.supplement #context it.counter.display(it.numbering)#it.separator]#it.body]
 }
 

@@ -14,7 +14,7 @@
     "href": "index.html#como-citar",
     "title": "Análise e Visualização de Dados em Fitopatologia",
     "section": "Como citar",
-    "text": "Como citar\nDEL PONTE, E. M. Análise e Visualização de Dados em Fitopatologia. 1. ed. Viçosa, MG: Edição do autor, 2026. Disponível em: https://emdelponte.github.io/analise-dados-fitopatologia/. DOI: 10.5281/zenodo.23889987.\n@book{delponte2026,\n  author    = {Del Ponte, Emerson M.},\n  title     = {Análise e Visualização de Dados em Fitopatologia},\n  edition   = {1},\n  address   = {Viçosa, MG},\n  publisher = {Edição do autor},\n  year      = {2026},\n  isbn      = {978-65-02-48740-2},\n  doi       = {10.5281/zenodo.23889987},\n  url       = {https://emdelponte.github.io/analise-dados-fitopatologia/}\n}",
+    "text": "Como citar\nDEL PONTE, E. M. Análise e Visualização de Dados em Fitopatologia. Viçosa, MG: Edição do autor, 2026. Disponível em: https://emdelponte.github.io/analise-dados-fitopatologia/. DOI: 10.5281/zenodo.23889987.\n@book{delponte2026,\n  author    = {Del Ponte, Emerson M.},\n  title     = {Análise e Visualização de Dados em Fitopatologia},\n  address   = {Viçosa, MG},\n  publisher = {Edição do autor},\n  year      = {2026},\n  isbn      = {978-65-02-48740-2},\n  doi       = {10.5281/zenodo.23889987},\n  url       = {https://emdelponte.github.io/analise-dados-fitopatologia/}\n}",
     "crumbs": [
       "Boas-vindas"
     ]

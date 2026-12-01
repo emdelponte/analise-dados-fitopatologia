@@ -12,13 +12,12 @@ Embora os exemplos tenham como foco a Fitopatologia, os princípios aqui apresen
 
 ## Como citar {.unnumbered}
 
-DEL PONTE, E. M. **Análise e Visualização de Dados em Fitopatologia**. {{< meta livro.edicao >}} {{< meta livro.local >}}: {{< meta livro.editora >}}, {{< meta livro.ano >}}. Disponível em: {{< meta livro.url >}}. DOI: {{< meta livro.doi >}}.
+DEL PONTE, E. M. **Análise e Visualização de Dados em Fitopatologia**. {{< meta livro.local >}}: {{< meta livro.editora >}}, {{< meta livro.ano >}}. Disponível em: {{< meta livro.url >}}. DOI: {{< meta livro.doi >}}.
 
 ```bibtex
 @book{delponte2026,
   author    = {Del Ponte, Emerson M.},
   title     = {Análise e Visualização de Dados em Fitopatologia},
-  edition   = {1},
   address   = {Viçosa, MG},
   publisher = {Edição do autor},
   year      = {2026},

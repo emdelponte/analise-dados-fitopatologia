@@ -8,7 +8,6 @@ lang: pt-BR
 # Substituir os campos "a definir" quando o ISBN, o DOI e o endereço do site existirem.
 livro:
   subtitulo: "Um guia para pesquisa e tomada de decisão em R"
-  edicao: "1. ed."
   ano: "2026"
   local: "Viçosa, MG"
   editora: "Edição do autor"
